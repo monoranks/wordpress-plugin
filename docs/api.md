@@ -123,6 +123,16 @@ Writes go through `POST /wp-json/monoranks/v1/apply` with `term_id` and `taxonom
 - Any other SEO plugin (All in One SEO, The SEO Framework, others): `not_supported` with a short reason.
 - `changed_since_preview` with `current` when `expected` differs from the stored value; `term_not_found` for an unknown term or a taxonomy without archive pages; `forbidden` when the user lacks `manage_options` or the taxonomy's `edit_terms` capability.
 
+## Site tools: 404 log, AI crawler log, llms.txt draft
+
+Each runs only while the site is connected and its switch under **Settings → Site tools** is on (option `monoranks_features`, all on by default).
+
+- `POST /api/connector/not-found` (daily, and on "Send content"): `{ "home": "https://example.com/", "urls": [ { "path": "/old-page/", "hits": 12, "first_seen": "2026-11-01T…Z", "last_seen": "2026-11-30T…Z" } ] }`. The whole log (at most 500 paths, most hits first) each time; MonoRanks keeps the newest copy. No query strings, IPs, user agents or referrers. A path that gets a redirect leaves the log.
+- `POST /api/connector/ai-crawls` (daily, and on "Send content"): `{ "cached_site": false, "rows": [ { "day": "2026-11-30", "bot": "GPTBot", "engine": "chatgpt", "path": "/pricing/", "hits": 3 } ] }`. Each row is the day's total so far (a re-send replaces it); after a 200 the days before today are removed. `cached_site` is true when a page cache is on (`WP_CACHE`): cached pages never reach WordPress, so counts are lower bounds. The bot list is `src/AiBots.php`.
+- `GET /api/connector/llms-txt` (15 minutes after content changes, and daily): `{ "text": "# Site\n…", "built_at": "…" }`. Served at `/llms.txt` when the owner has not approved one in MonoRanks (an approved `llms_txt` fix always wins). 404 or an empty `text` keeps the last copy; with none, the plugin serves a plain list it builds itself. `/llms-full.txt` is always built in the plugin.
+- A redirect MonoRanks suggests for a 404 comes back as a normal `redirect` fix (`from` = the path) in the overview's `ready` list and is written by `POST /wp-json/monoranks/v1/apply`.
+- Address change: when a published post's slug or parent changes, the plugin writes `redirect` old path → new address itself (actor "Address change"), removes a redirect away from the new path, and points redirects that went to the old path at the new one.
+
 ## What to do next and per-post data: API v1 reads
 
 The Overview's **What to do next** cards and the **MonoRanks** box in the post editor read MonoRanks API v1 with the same key: `GET {api_base}/api/v1/sites/{site_id}/<route>`, `Authorization: Bearer <connector key>`. `site_id` is the one stored at pairing (or the overview's `site_id` for a key pasted by hand). The full shapes are in MonoRanks' `/api/v1/openapi.json`; the plugin keeps only the fields below and ignores the rest.

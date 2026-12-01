@@ -27,3 +27,14 @@ if ( ! class_exists( 'WP_Application_Passwords' ) ) {
 		}
 	}
 }
+
+// A bare post object for the classes that read a WP_Post's fields.
+if ( ! class_exists( 'WP_Post' ) ) {
+	// phpcs:ignore Generic.Files.OneObjectStructurePerFile
+	class WP_Post {
+		/** @var int */
+		public $ID = 0;
+		/** @var string */
+		public $post_content = '';
+	}
+}

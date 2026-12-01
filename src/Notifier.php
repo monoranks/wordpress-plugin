@@ -35,6 +35,9 @@ class Notifier {
 			return;
 		}
 		self::$queue[ $post->ID ] = array( 'post_id' => $post->ID, 'url' => get_permalink( $post ), 'event' => $event );
+		// The same change tells IndexNow search engines and refreshes llms.txt / llms-full.txt (each checks its own setting).
+		IndexNow::queue_post( $post );
+		Llms::changed();
 	}
 
 	/** created_term and edited_term: the term's archive page is sent again (or as gone when it has no posts left). */

@@ -57,6 +57,8 @@ class Actions {
 			return self::refusal_code( $res['code'] );
 		}
 		$sync = Sync::start();
+		NotFound::send();
+		AiCrawls::send();
 		Insights::refresh_soon();
 		return empty( $sync['error'] ) ? 'sent' : self::refusal_code( 'key_revoked' === $sync['error'] ? 401 : 0 );
 	}
@@ -80,9 +82,10 @@ class Actions {
 		Sync::unschedule();
 		Connection::clear();
 		Insights::clear();
-		foreach ( array( 'monoranks', 'monoranks_redirects', 'monoranks_change_log', 'monoranks_ai_bots', 'monoranks_llms_txt', 'monoranks_version' ) as $option ) {
+		foreach ( array( 'monoranks', 'monoranks_redirects', 'monoranks_change_log', 'monoranks_ai_bots', 'monoranks_llms_txt', 'monoranks_version', Features::OPTION, IndexNow::OPTION, NotFound::OPTION, AiCrawls::OPTION ) as $option ) {
 			delete_option( $option );
 		}
+		Llms::clear();
 		delete_transient( 'monoranks_sync_lock' );
 		delete_transient( 'monoranks_refreshing' );
 		return 'deleted';

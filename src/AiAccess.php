@@ -13,7 +13,6 @@ class AiAccess {
 
 	const OPTION_BOTS = 'monoranks_ai_bots';
 	const OPTION_LLMS = 'monoranks_llms_txt';
-	const BOTS        = array( 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider', 'meta-externalagent', 'Amazonbot' );
 
 	/** Stored as { "GPTBot": "allow" | "deny", ... }; JSON in and out so the change log keeps one string. */
 	public static function get_bots() {
@@ -32,7 +31,7 @@ class AiAccess {
 		}
 		$clean = array();
 		foreach ( $decoded as $bot => $mode ) {
-			if ( in_array( $bot, self::BOTS, true ) && in_array( $mode, array( 'allow', 'deny' ), true ) ) {
+			if ( in_array( $bot, AiBots::robots_tokens(), true ) && in_array( $mode, array( 'allow', 'deny' ), true ) ) {
 				$clean[ $bot ] = $mode;
 			}
 		}

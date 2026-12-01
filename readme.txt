@@ -4,7 +4,7 @@ Tags: seo, ai-seo, seo-audit, aeo, geo
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.1
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,11 @@ It checks four things:
 * **A box in the post editor.** Scores, Google clicks, top searches and revenue (with Google Analytics) for each post.
 * **What to do next.** Link ideas, backlinks won and lost, competitors, keyword movers and your latest report.
 * **Fresh results.** Change a post and MonoRanks rechecks it the same day.
+* ⚡ **IndexNow.** Bing and other IndexNow search engines hear about new and changed pages, and about every fix MonoRanks writes.
+* 🚫 **404 log and redirect ideas.** Broken addresses are counted (no visitor data), and MonoRanks suggests the best page to redirect each one to. Change a post's address and the old one redirects by itself.
+* 🤖 **llms.txt and llms-full.txt.** Served and kept up to date, unless your site or another plugin already serves them.
+* 🕷️ **AI crawler log.** See which AI crawlers read each page, and whether that page is cited in AI answers.
+* 🧰 **WordPress Abilities.** AI agents can list a page's issues, read its numbers and apply a fix you approved.
 * ↩️ **Undo for everything.** Every change is listed under **MonoRanks → Settings** and can be undone for 30 days.
 
 = How it works =
@@ -77,11 +82,17 @@ The plugin talks to [MonoRanks](https://monoranks.com). **Nothing is sent until 
 * **Published content details:** post type, URL, title, a 40-word excerpt, author display name and avatar URL, categories, tags, publish and modified dates, SEO title, meta description, canonical URL, noindex flag, and image URLs with their alt text. Sent when you connect, when MonoRanks asks, and once a day.
 * **Category, tag and other archive pages:** name, URL, a 40-word description, SEO title, meta description and noindex flag.
 * **When you publish, update or unpublish a post:** its ID, URL and the details above, so MonoRanks can recheck that page.
+* **404 log (once a day):** the addresses on your site that answered "not found", with how often and when last. No IP addresses, browsers, referrers or query strings are recorded.
+* **AI crawler log (once a day):** per day, which known AI crawler (GPTBot, ClaudeBot, PerplexityBot and others, recognised by their user agent) fetched which page, and how often. No IP addresses or other visitor data.
 * **Plugin status:** site name and address, plugin and WordPress version, active SEO plugin, and the number of published items per type and of categories, tags and other terms.
 
 **Never sent:** drafts, private or password-protected posts, comments, user emails or passwords, plugin or theme settings.
 
 **What is read back:** this site's audit results (scores, open issues, the fixes you approved, and search clicks if you connected Google Search Console in MonoRanks), and this site's backlinks, outreach targets, competitors, keyword positions, reports, page history, and visits and revenue per page if you connected Google Analytics in MonoRanks. They are cached in WordPress and shown to admins only, never on the public site.
+
+**IndexNow (only after you connect, can be switched off).** When a post is published, changed or unpublished, or MonoRanks writes a fix, the plugin sends the page address, your site's host name and its IndexNow key to [api.indexnow.org](https://www.indexnow.org), which shares it with the IndexNow search engines (Bing, Yandex, Naver, Seznam and others). Nothing else is sent. Not sent from local sites or when Settings → Reading discourages search engines. [IndexNow terms](https://www.indexnow.org/terms) · [Microsoft privacy statement](https://privacy.microsoft.com/privacystatement)
+
+The 404 log, AI crawler log, IndexNow and llms.txt files can each be switched off under **MonoRanks → Settings → Site tools**.
 
 **Legal:** [Terms of service](https://monoranks.com/legal/terms/) · [Privacy policy](https://monoranks.com/legal/privacy/)
 
@@ -172,6 +183,15 @@ Please report security bugs found in the source code of the MonoRanks plugin thr
 4. Before you connect: the steps to link your site to MonoRanks.
 
 == Changelog ==
+
+= 1.0.0 - 2026-12-01 =
+* **New:** IndexNow pings search engines when a page is published or changed.
+* **New:** Broken addresses (404s) are logged and MonoRanks suggests a redirect.
+* **New:** Old addresses redirect to the new one when a post's address changes.
+* **New:** llms.txt and llms-full.txt for AI assistants.
+* **New:** AI crawler log: which AI bots read which page.
+* **New:** AI assistants can read page issues and apply fixes through WordPress abilities.
+* **New:** Site tools switches in Settings.
 
 = 0.2.1 - 2026-11-03 =
 * **New:** A Video button in the top bar opens a short how-to video.

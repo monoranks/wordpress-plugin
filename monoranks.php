@@ -4,7 +4,7 @@
  * Description:       Connects this site to MonoRanks (SEO, AEO and GEO audits): sends published content metadata and applies the fixes you approve there, with undo.
  * Plugin URI:        https://monoranks.com/product/wordpress/
  * Author URI:        https://veronalabs.com/
- * Version:           0.2.1
+ * Version:           1.0.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            VeronaLabs
@@ -26,7 +26,7 @@ if ( file_exists( __DIR__ . '/packages/autoload.php' ) ) {
 	return;
 }
 
-define( 'MONORANKS_CONNECTOR_VERSION', '0.2.1' );
+define( 'MONORANKS_CONNECTOR_VERSION', '1.0.0' );
 define( 'MONORANKS_CONNECTOR_FILE', __FILE__ );
 // MonoRanks address used when a key is pasted by hand. The download build sets it; wp-config.php may override it.
 if ( ! defined( 'MONORANKS_API_BASE' ) ) {
@@ -61,6 +61,11 @@ add_action( \MonoRanks\Sync::DAILY_HOOK, array( 'MonoRanks\\Sync', 'daily' ) );
 \MonoRanks\Grow::register();
 \MonoRanks\PageValues::register();
 \MonoRanks\PostPanel::register();
+\MonoRanks\IndexNow::register();
+\MonoRanks\NotFound::register();
+\MonoRanks\AiCrawls::register();
+\MonoRanks\Llms::register();
+\MonoRanks\Abilities::register();
 
 register_deactivation_hook( __FILE__, array( 'MonoRanks\\Sync', 'unschedule' ) );
 // Deleting the plugin runs uninstall.php, which is the only cleanup path (WordPress ignores register_uninstall_hook when

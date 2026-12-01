@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { ChevronRight } from 'lucide-react';
 import { adminSettings, type Notice } from '@/settings';
-import { api, errorText, type SettingsData } from '@/lib/api';
+import { api, errorText, type Feature, type SettingsData } from '@/lib/api';
 import { Shell, NoticeBox, KV, Logo } from '@/shell/Shell';
 import { ChangeLog } from '@/shell/ChangeLog';
 import { Step } from '@/screens/Overview';
@@ -124,6 +124,8 @@ export function Settings({ go }: { go: (next: Screen) => void }) {
             </CardBody>
           </Card>
 
+          {connected && data.features && <Tools data={data} busy={busy} onToggle={(name, on) => { setBusy('feature'); api.feature(name, on).then((r) => setData(r.data)).catch((e) => setNotice({ type: 'error', text: errorText(e, __('Something went wrong. Try again.', 'monoranks')) })).finally(() => setBusy(null)); }} />}
+
           {connected && (
             <Card>
               <details open={keyOpen} onToggle={(e) => setKeyOpen(e.currentTarget.open)} className="group">
@@ -173,6 +175,29 @@ export function Settings({ go }: { go: (next: Screen) => void }) {
         </>
       )}
     </Shell>
+  );
+}
+
+/** Site tools: four switches, one line each; what each does sits in its (i) tip. */
+function Tools({ data, busy, onToggle }: { data: SettingsData; busy: string | null; onToggle: (name: Feature, on: boolean) => void }) {
+  const rows: [Feature, string, string][] = [
+    ['indexnow', __('IndexNow', 'monoranks'), __('Tells Bing and other search engines when a page changes.', 'monoranks')],
+    ['not_found', __('404 log', 'monoranks'), __('Counts broken addresses. MonoRanks suggests a redirect.', 'monoranks')],
+    ['ai_crawls', __('AI crawler log', 'monoranks'), __('Counts page reads by AI crawlers. No visitor data.', 'monoranks')],
+    ['llms', __('llms.txt files', 'monoranks'), __('Serves llms.txt and llms-full.txt, kept up to date.', 'monoranks')],
+  ];
+  return (
+    <Card>
+      <CardHeader><CardTitle>{__('Site tools', 'monoranks')}</CardTitle></CardHeader>
+      <CardBody className="flex flex-col divide-y divide-grid py-1">
+        {rows.map(([name, label, tip]) => (
+          <label key={name} className="flex min-h-[48px] cursor-pointer items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink">{label}<Tip text={tip} /></span>
+            <input type="checkbox" role="switch" className="ms-auto h-4 w-4 accent-[var(--accent)]" checked={!!data.features?.[name]} disabled={busy !== null} aria-busy={busy === 'feature'} onChange={(e) => onToggle(name, e.currentTarget.checked)} />
+          </label>
+        ))}
+      </CardBody>
+    </Card>
   );
 }
 
