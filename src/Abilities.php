@@ -24,6 +24,9 @@ class Abilities {
 	}
 
 	public static function categories() {
+		if ( ! function_exists( 'wp_register_ability_category' ) ) {
+			return;
+		}
 		wp_register_ability_category(
 			self::CATEGORY,
 			array(
