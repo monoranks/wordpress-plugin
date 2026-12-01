@@ -147,6 +147,12 @@ class SiteToolsTest extends TestCase {
 		$this->assertArrayHasKey( '2026-11-03|GPTBot|/new', $kept );
 	}
 
+	public function test_ai_crawl_log_keeps_only_today_after_a_send() {
+		$now = strtotime( '2026-11-03 10:00:00 UTC' );
+		$log = array( '2026-11-02|GPTBot|/a' => 4, '2026-11-03|GPTBot|/a' => 2, '2026-11-03|ClaudeBot|/b' => 1 );
+		$this->assertSame( array( '2026-11-03|GPTBot|/a' => 2, '2026-11-03|ClaudeBot|/b' => 1 ), AiCrawls::keep_today( $log, $now ) );
+	}
+
 	public function test_llms_full_body_is_plain_text_without_blocks_or_scripts() {
 		$post               = new \WP_Post();
 		$post->post_content = "<!-- wp:paragraph -->\n<p>First &amp; best.</p>\n<!-- /wp:paragraph -->[gallery ids=\"1\"]<script>x()</script><h2>Price</h2><p>€10</p>";

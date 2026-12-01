@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * AI crawler log: how many times each known AI crawler (AiBots) fetched each page, per day. Only the crawler's name, the
  * page path and the day are kept: no IP, no full user agent, no query string. Bounded to MAX rows (the oldest days go
- * first). Sent to MonoRanks once a day; rows MonoRanks took are removed.
+ * first). Sent to MonoRanks once a day; days before today are removed once MonoRanks took them.
  *
  * Pages served from a page cache never reach WordPress, so on cached sites these are lower bounds; MonoRanks says so.
  */
@@ -69,30 +69,30 @@ class AiCrawls {
 		return $rows;
 	}
 
-	/** Sends the counts; on success the sent rows are taken out (new fetches during the send stay). */
-	public static function send() {
-		if ( ! Features::on( 'ai_crawls' ) ) {
-			return null;
-		}
-		$sent = self::all();
-		if ( ! $sent ) {
+	/**
+	 * Sends the counts. Each row is a day's total so far, so MonoRanks replaces rather than adds, and a lost answer never
+	 * counts twice. On success the days before today are taken out; today keeps counting and is sent again next time.
+	 */
+	public static function send( $now = null ) {
+		if ( ! Features::on( 'ai_crawls' ) || ! self::all() ) {
 			return null;
 		}
 		$res = Api::post( '/ai-crawls', array( 'rows' => self::rows(), 'cached_site' => defined( 'WP_CACHE' ) && WP_CACHE ), 15 );
 		if ( 200 === $res['code'] ) {
-			$now = self::all();
-			foreach ( $sent as $key => $hits ) {
-				if ( isset( $now[ $key ] ) ) {
-					$left = (int) $now[ $key ] - (int) $hits;
-					if ( $left > 0 ) {
-						$now[ $key ] = $left;
-					} else {
-						unset( $now[ $key ] );
-					}
-				}
-			}
-			update_option( self::OPTION, $now, false );
+			update_option( self::OPTION, self::keep_today( self::all(), $now ), false );
 		}
 		return $res;
+	}
+
+	/** The rows of today (UTC) only. */
+	public static function keep_today( array $log, $now = null ) {
+		$today = gmdate( 'Y-m-d', null === $now ? time() : (int) $now );
+		return array_filter(
+			$log,
+			static function ( $key ) use ( $today ) {
+				return 0 === strpos( (string) $key, $today . '|' );
+			},
+			ARRAY_FILTER_USE_KEY
+		);
 	}
 }
