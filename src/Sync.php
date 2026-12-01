@@ -83,6 +83,10 @@ class Sync {
 		if ( Connection::has_key() ) {
 			Api::send_status();
 			self::start();
+			// The 404 log and the AI crawler counts, and the newest llms.txt draft (each only when its tool is on).
+			NotFound::send();
+			AiCrawls::send();
+			Llms::refresh();
 		}
 	}
 
@@ -98,5 +102,6 @@ class Sync {
 		// The one-off pulls of the Grow cards and page values, so a deactivated plugin leaves no events behind.
 		wp_clear_scheduled_hook( Grow::REFRESH_HOOK );
 		wp_clear_scheduled_hook( PageValues::REFRESH_HOOK );
+		wp_clear_scheduled_hook( Llms::REFRESH_HOOK );
 	}
 }

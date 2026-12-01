@@ -43,7 +43,12 @@ export type SettingsData = {
   app_password: { exists: boolean; revoke_url: string; available: boolean };
   /** MonoRanks' approve step for this website, for "Allow" when fixes are not set up. */
   allow_url: string;
+  /** The site tools (src/Features.php), each on or off; 404 addresses waiting to be sent. Absent from older plugin data. */
+  features?: Record<Feature, boolean>;
+  not_found?: number;
 };
+
+export type Feature = 'indexnow' | 'not_found' | 'ai_crawls' | 'llms';
 
 /** One Grow section's state: ok, empty (no data yet), no_access (the key lacks the read scope), off, error, pending. */
 export type GrowState = 'ok' | 'empty' | 'no_access' | 'off' | 'error' | 'pending';
@@ -71,6 +76,7 @@ export const api = {
   sync: (screen: 'overview' | 'settings') => apiFetch<ActionResult<OverviewData | SettingsData>>({ path: `${NS}/sync`, method: 'POST', data: { screen } }),
   connect: (key: string, api_base?: string) => apiFetch<ActionResult<SettingsData>>({ path: `${NS}/connect`, method: 'POST', data: { key, api_base } }),
   disconnect: () => apiFetch<ActionResult<SettingsData>>({ path: `${NS}/disconnect`, method: 'POST' }),
+  feature: (name: Feature, on: boolean) => apiFetch<ActionResult<SettingsData>>({ path: `${NS}/feature`, method: 'POST', data: { name, on } }),
   deleteEverything: () => apiFetch<ActionResult<SettingsData>>({ path: `${NS}/delete`, method: 'POST' }),
 };
 

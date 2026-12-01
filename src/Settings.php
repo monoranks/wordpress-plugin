@@ -8,7 +8,7 @@ class Settings {
 
 	/** Whether the plugin has anything of its own left in this WordPress (what the danger zone would erase). */
 	public static function has_data() {
-		foreach ( array( 'monoranks_connection', 'monoranks_insights', 'monoranks_change_log', 'monoranks_redirects', 'monoranks_ai_bots', 'monoranks_llms_txt' ) as $option ) {
+		foreach ( array( 'monoranks_connection', 'monoranks_insights', 'monoranks_change_log', 'monoranks_redirects', 'monoranks_ai_bots', 'monoranks_llms_txt', 'monoranks_not_found', 'monoranks_ai_crawls' ) as $option ) {
 			if ( false !== get_option( $option, false ) ) {
 				return true;
 			}
@@ -119,6 +119,9 @@ class Settings {
 			'connect_url'  => self::connect_url( $connected ? $conn['api_base'] : MONORANKS_API_BASE ),
 			'log'          => Overview::log_rows( 50 ),
 			'labels'       => Overview::field_labels(),
+			// The site tools (Features), each on or off, and how many 404 addresses are waiting to be sent.
+			'features'     => Features::all(),
+			'not_found'    => count( NotFound::all() ),
 		);
 	}
 }

@@ -27,6 +27,8 @@ class Writer {
 			$results[] = self::one( is_array( $change ) ? $change : array(), $actor );
 		}
 		self::$applying = false;
+		// Pages MonoRanks changed are announced to IndexNow search engines at the end of the request (when that is on).
+		IndexNow::queue_results( $results );
 		return $results;
 	}
 
@@ -69,6 +71,9 @@ class Writer {
 				return array( 'id' => $id, 'ok' => false, 'error' => 'changed_since_preview', 'current' => $previous );
 			}
 			Redirects::set( $from, $value );
+			if ( '' !== $value ) {
+				NotFound::forget( $from );
+			}
 			self::log( $actor, $field, $from, $previous, Redirects::get( $from ) );
 			// A cached copy of the old page at the source would keep hiding the redirect (#11).
 			return array( 'id' => $id, 'ok' => true, 'previous' => $previous, 'cache' => CachePurger::url( $from ) );

@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-11-03T10:56:11+00:00",
+    "translation-revision-date": "2026-12-01T11:20:39+00:00",
     "generator": "WP-CLI/2.12.0",
     "source": "resources/admin",
     "domain": "messages",
@@ -217,6 +217,33 @@
             ],
             "Delete all data": [
                 "پاک کردن همه داده‌ها"
+            ],
+            "IndexNow": [
+                "IndexNow"
+            ],
+            "Tells Bing and other search engines when a page changes.": [
+                "به Bing و موتورهای دیگر تغییر صفحه را خبر می‌دهد."
+            ],
+            "404 log": [
+                "گزارش ۴۰۴"
+            ],
+            "Counts broken addresses. MonoRanks suggests a redirect.": [
+                "نشانی‌های خراب را می‌شمارد. MonoRanks تغییر مسیر پیشنهاد می‌دهد."
+            ],
+            "AI crawler log": [
+                "گزارش خزنده‌های هوش مصنوعی"
+            ],
+            "Counts page reads by AI crawlers. No visitor data.": [
+                "خواندن صفحه‌ها توسط خزنده‌های هوش مصنوعی را می‌شمارد. بدون داده بازدیدکننده."
+            ],
+            "llms.txt files": [
+                "فایل‌های llms.txt"
+            ],
+            "Serves llms.txt and llms-full.txt, kept up to date.": [
+                "llms.txt و llms-full.txt را به‌روز ارائه می‌دهد."
+            ],
+            "Site tools": [
+                "ابزارهای سایت"
             ],
             "Connector key": [
                 "کلید اتصال"

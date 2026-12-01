@@ -3,6 +3,7 @@ msgstr "Project-Id-Version: MonoRanks 1.0.0\nLanguage: es_ES\nMIME-Version: 1.0\
 
 #. Plugin Name of the plugin
 #: monoranks.php
+#: src/Abilities.php:30
 #: src/Admin.php:95
 #: src/Column.php:35
 #: src/PostPanel.php:34
@@ -194,6 +195,58 @@ msgstr "Posición"
 #: tmp/i18n/screens/Grow.js:164
 msgid "(opens in a new tab)"
 msgstr "(se abre en otra pestaña)"
+
+#: src/Abilities.php:31
+msgid "SEO, AEO and GEO audit results and approved fixes from MonoRanks."
+msgstr ""
+
+#: src/Abilities.php:41
+msgid "The post or page ID."
+msgstr ""
+
+#: src/Abilities.php:42
+msgid "The page address on this site, used when post_id is not given."
+msgstr ""
+
+#: src/Abilities.php:53
+msgid "List page issues"
+msgstr ""
+
+#: src/Abilities.php:54
+msgid "Lists what MonoRanks found on one published page of this site (issue title, severity, status) and the fixes the owner approved for it that are ready to apply. Identify the page by post_id or url."
+msgstr ""
+
+#: src/Abilities.php:66
+msgid "Get page numbers"
+msgstr ""
+
+#: src/Abilities.php:67
+msgid "Returns the MonoRanks scores of one published page (site health and AI answer readiness, 0 to 100) and its last 28 days of Google search clicks, impressions and position, plus visits and revenue when Google Analytics is connected. Identify the page by post_id or url."
+msgstr ""
+
+#: src/Abilities.php:79
+msgid "Apply fix"
+msgstr ""
+
+#: src/Abilities.php:80
+msgid "Writes one fix that the site owner already approved in MonoRanks (an id from monoranks/get-page-issues ready_fixes). It cannot approve new fixes. Every applied fix can be undone under MonoRanks, Settings."
+msgstr ""
+
+#: src/Abilities.php:86
+msgid "The id of a ready fix."
+msgstr ""
+
+#: src/Abilities.php:113
+msgid "No published post or page matches."
+msgstr ""
+
+#: src/Abilities.php:119
+msgid "This site is not connected to MonoRanks."
+msgstr ""
+
+#: src/Abilities.php:200
+msgid "Give the id of one ready fix."
+msgstr ""
 
 #: src/Admin.php:77
 #: src/Admin.php:97
@@ -424,6 +477,10 @@ msgstr "Antes te enlazaba"
 #: src/Grow.php:266
 msgid "Added by hand"
 msgstr "Añadido a mano"
+
+#: src/NotFound.php:144
+msgid "Address change"
+msgstr "Cambio de dirección"
 
 #: src/Overview.php:46
 #: src/PostPanel.php:152
@@ -827,6 +884,7 @@ msgstr "No se pudo cargar el resumen."
 
 #: tmp/i18n/screens/Overview.js:77
 #: tmp/i18n/screens/Settings.js:66
+#: tmp/i18n/screens/Settings.js:120
 msgid "Something went wrong. Try again."
 msgstr "Algo ha fallado. Inténtalo de nuevo."
 
@@ -1006,7 +1064,7 @@ msgid "Changed in WordPress after you approved them, so they are not applied fro
 msgstr "Cambiaron en WordPress después de aprobarlas, así que no se aplican desde aquí."
 
 #: tmp/i18n/screens/Overview.js:180
-#: tmp/i18n/screens/Settings.js:142
+#: tmp/i18n/screens/Settings.js:147
 msgid "Recent changes"
 msgstr "Cambios recientes"
 
@@ -1203,88 +1261,124 @@ msgstr "Desconectar detiene el envío. Las correcciones aplicadas se quedan."
 msgid "Disconnect"
 msgstr "Desconectar"
 
-#: tmp/i18n/screens/Settings.js:120
+#: tmp/i18n/screens/Settings.js:125
 msgid "Use a different key"
 msgstr "Usar otra clave"
 
-#: tmp/i18n/screens/Settings.js:122
+#: tmp/i18n/screens/Settings.js:127
 msgid "In MonoRanks: Settings → API and MCP → New credential. Tick content:write, sites:read and pages:read, for this website."
 msgstr "En MonoRanks: Ajustes → API y MCP → Nueva credencial. Marca content:write, sites:read y pages:read para este sitio web."
 
-#: tmp/i18n/screens/Settings.js:129
+#: tmp/i18n/screens/Settings.js:134
 #: tmp/i18n/shell/Shell.js:71
 msgid "What is sent"
 msgstr "Qué se envía"
 
-#: tmp/i18n/screens/Settings.js:132
+#: tmp/i18n/screens/Settings.js:137
 msgid "Sent"
 msgstr "Se envía"
 
-#: tmp/i18n/screens/Settings.js:132
+#: tmp/i18n/screens/Settings.js:137
 msgid "Published titles, a 40-word excerpt, dates, authors, categories, tags, SEO fields, image alt text and plugin status."
 msgstr "Títulos publicados, un extracto de 40 palabras, fechas, autores, categorías, etiquetas, campos SEO, texto alternativo de imágenes y estado del plugin."
 
-#: tmp/i18n/screens/Settings.js:133
+#: tmp/i18n/screens/Settings.js:138
 msgid "Read back"
 msgstr "Se lee"
 
-#: tmp/i18n/screens/Settings.js:133
+#: tmp/i18n/screens/Settings.js:138
 msgid "This website's audit results: scores, issues and the fixes you approved, shown here and in the Posts list."
 msgstr "Resultados de auditoría de este sitio: puntuaciones, problemas y correcciones aprobadas, aquí y en la lista de entradas."
 
-#: tmp/i18n/screens/Settings.js:134
+#: tmp/i18n/screens/Settings.js:139
 msgid "Never sent"
 msgstr "Nunca se envía"
 
-#: tmp/i18n/screens/Settings.js:134
+#: tmp/i18n/screens/Settings.js:139
 msgid "Drafts, private posts, comments, emails, passwords, plugin or theme settings."
 msgstr "Borradores, entradas privadas, comentarios, correos, contraseñas, ajustes de plugins o temas."
 
-#: tmp/i18n/screens/Settings.js:135
+#: tmp/i18n/screens/Settings.js:140
 msgid "Can change"
 msgstr "Puede cambiar"
 
-#: tmp/i18n/screens/Settings.js:135
+#: tmp/i18n/screens/Settings.js:140
 msgid "Title, description, main version, hiding from Google, image text, redirects, one opening paragraph, AI tool rules, AI site summary. Only after you approve each one."
 msgstr "Título, descripción, versión principal, ocultación para Google, texto de imagen, redirecciones, un párrafo inicial, reglas de IA y resumen del sitio para IA. Solo tras aprobar cada uno."
 
-#: tmp/i18n/screens/Settings.js:142
+#: tmp/i18n/screens/Settings.js:147
 msgid "Last 50 · undo for 30 days"
 msgstr "Últimos 50 · deshacer durante 30 días"
 
-#: tmp/i18n/screens/Settings.js:150
+#: tmp/i18n/screens/Settings.js:155
 msgid "Danger zone"
 msgstr "Zona de peligro"
 
-#: tmp/i18n/screens/Settings.js:150
+#: tmp/i18n/screens/Settings.js:155
 msgid "Erases the connection, scores, redirects, AI files and change log. Written fixes stay."
 msgstr "Borra la conexión, puntuaciones, redirecciones, archivos de IA y el registro de cambios. Las correcciones escritas se quedan."
 
-#: tmp/i18n/screens/Settings.js:153
+#: tmp/i18n/screens/Settings.js:158
 msgid "This cannot be undone. Delete everything?"
 msgstr "Esto no se puede deshacer. ¿Borrar todo?"
 
-#: tmp/i18n/screens/Settings.js:157
+#: tmp/i18n/screens/Settings.js:162
 msgid "Yes, delete all data"
 msgstr "Sí, borrar todo"
 
-#: tmp/i18n/screens/Settings.js:158
+#: tmp/i18n/screens/Settings.js:163
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: tmp/i18n/screens/Settings.js:159
+#: tmp/i18n/screens/Settings.js:164
 msgid "Delete all data"
 msgstr "Borrar datos"
 
+#: tmp/i18n/screens/Settings.js:172
+msgid "IndexNow"
+msgstr "IndexNow"
+
+#: tmp/i18n/screens/Settings.js:172
+msgid "Tells Bing and other search engines when a page changes."
+msgstr "Avisa a Bing y otros buscadores cuando cambia una página."
+
 #: tmp/i18n/screens/Settings.js:173
+msgid "404 log"
+msgstr "Registro 404"
+
+#: tmp/i18n/screens/Settings.js:173
+msgid "Counts broken addresses. MonoRanks suggests a redirect."
+msgstr "Cuenta direcciones rotas. MonoRanks sugiere una redirección."
+
+#: tmp/i18n/screens/Settings.js:174
+msgid "AI crawler log"
+msgstr "Registro de rastreadores IA"
+
+#: tmp/i18n/screens/Settings.js:174
+msgid "Counts page reads by AI crawlers. No visitor data."
+msgstr "Cuenta lecturas de rastreadores IA. Sin datos de visitantes."
+
+#: tmp/i18n/screens/Settings.js:175
+msgid "llms.txt files"
+msgstr "Archivos llms.txt"
+
+#: tmp/i18n/screens/Settings.js:175
+msgid "Serves llms.txt and llms-full.txt, kept up to date."
+msgstr "Sirve llms.txt y llms-full.txt, siempre al día."
+
+#: tmp/i18n/screens/Settings.js:178
+msgid "Site tools"
+msgstr "Herramientas del sitio"
+
+#: tmp/i18n/screens/Settings.js:195
 msgid "Connector key"
 msgstr "Clave de conector"
 
-#: tmp/i18n/screens/Settings.js:174
+#: tmp/i18n/screens/Settings.js:196
 msgid "MonoRanks address (development sites only)"
 msgstr "Dirección de MonoRanks (solo sitios de desarrollo)"
 
-#: tmp/i18n/screens/Settings.js:175
+#: tmp/i18n/screens/Settings.js:197
 msgid "Save key"
 msgstr "Guardar clave"
 

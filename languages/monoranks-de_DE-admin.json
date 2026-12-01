@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-11-03T10:56:11+00:00",
+    "translation-revision-date": "2026-12-01T11:20:38+00:00",
     "generator": "WP-CLI/2.12.0",
     "source": "resources/admin",
     "domain": "messages",
@@ -217,6 +217,33 @@
             ],
             "Delete all data": [
                 "Alle Daten löschen"
+            ],
+            "IndexNow": [
+                "IndexNow"
+            ],
+            "Tells Bing and other search engines when a page changes.": [
+                "Meldet Bing und anderen Suchmaschinen geänderte Seiten."
+            ],
+            "404 log": [
+                "404-Protokoll"
+            ],
+            "Counts broken addresses. MonoRanks suggests a redirect.": [
+                "Zählt kaputte Adressen. MonoRanks schlägt eine Weiterleitung vor."
+            ],
+            "AI crawler log": [
+                "KI-Crawler-Protokoll"
+            ],
+            "Counts page reads by AI crawlers. No visitor data.": [
+                "Zählt Seitenaufrufe von KI-Crawlern. Keine Besucherdaten."
+            ],
+            "llms.txt files": [
+                "llms.txt-Dateien"
+            ],
+            "Serves llms.txt and llms-full.txt, kept up to date.": [
+                "Liefert llms.txt und llms-full.txt, immer aktuell."
+            ],
+            "Site tools": [
+                "Website-Werkzeuge"
             ],
             "Connector key": [
                 "Connector-Schlüssel"

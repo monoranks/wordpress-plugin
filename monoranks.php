@@ -61,6 +61,11 @@ add_action( \MonoRanks\Sync::DAILY_HOOK, array( 'MonoRanks\\Sync', 'daily' ) );
 \MonoRanks\Grow::register();
 \MonoRanks\PageValues::register();
 \MonoRanks\PostPanel::register();
+\MonoRanks\IndexNow::register();
+\MonoRanks\NotFound::register();
+\MonoRanks\AiCrawls::register();
+\MonoRanks\Llms::register();
+\MonoRanks\Abilities::register();
 
 register_deactivation_hook( __FILE__, array( 'MonoRanks\\Sync', 'unschedule' ) );
 // Deleting the plugin runs uninstall.php, which is the only cleanup path (WordPress ignores register_uninstall_hook when

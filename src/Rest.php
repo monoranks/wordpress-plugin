@@ -37,7 +37,7 @@ class Rest {
 				'args'                => array( 'id' => array( 'validate_callback' => static function ( $v ) { return is_numeric( $v ) && (int) $v > 0; } ) ),
 			)
 		);
-		foreach ( array( 'apply', 'undo', 'sync', 'connect', 'disconnect', 'delete' ) as $action ) {
+		foreach ( array( 'apply', 'undo', 'sync', 'connect', 'disconnect', 'delete', 'feature' ) as $action ) {
 			register_rest_route( self::NS, '/admin/' . $action, array( 'methods' => 'POST', 'callback' => array( __CLASS__, 'admin_' . $action ), 'permission_callback' => $admin ) );
 		}
 	}
@@ -70,6 +70,18 @@ class Rest {
 
 	public static function admin_connect( \WP_REST_Request $req ) {
 		return self::admin_result( Actions::connect_key( sanitize_text_field( (string) $req->get_param( 'key' ) ), sanitize_text_field( (string) $req->get_param( 'api_base' ) ) ), 'settings' );
+	}
+
+	/** Switches one site tool (Features) on or off. */
+	public static function admin_feature( \WP_REST_Request $req ) {
+		$name = sanitize_key( (string) $req->get_param( 'name' ) );
+		if ( ! Features::set( $name, rest_sanitize_boolean( $req->get_param( 'on' ) ) ) ) {
+			return new \WP_Error( 'monoranks_bad_feature', 'unknown tool', array( 'status' => 400 ) );
+		}
+		if ( 'llms' === $name ) {
+			Llms::clear();
+		}
+		return array( 'ok' => true, 'code' => 'saved', 'notice' => null, 'data' => Settings::data() );
 	}
 
 	public static function admin_disconnect() {
