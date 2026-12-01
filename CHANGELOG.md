@@ -2,6 +2,15 @@
 
 All notable changes to the MonoRanks WordPress plugin. The format follows [Keep a Changelog](https://keepachangelog.com/); versions follow [Semantic Versioning](https://semver.org/).
 
+## v1.0.0 - 2026-12-01
+- **New:** IndexNow pings search engines when a page is published or changed.
+- **New:** Broken addresses (404s) are logged and MonoRanks suggests a redirect.
+- **New:** Old addresses redirect to the new one when a post's address changes.
+- **New:** llms.txt and llms-full.txt for AI assistants.
+- **New:** AI crawler log: which AI bots read which page.
+- **New:** AI assistants can read page issues and apply fixes through WordPress abilities.
+- **New:** Site tools switches in Settings.
+
 ## v0.2.1 - 2026-11-03
 - **New:** A Video button in the top bar opens a short how-to video.
 - **New:** German and Spanish translations.

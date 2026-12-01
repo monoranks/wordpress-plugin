@@ -4,7 +4,7 @@ Tags: seo, ai-seo, seo-audit, aeo, geo
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.1
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -183,6 +183,15 @@ Please report security bugs found in the source code of the MonoRanks plugin thr
 4. Before you connect: the steps to link your site to MonoRanks.
 
 == Changelog ==
+
+= 1.0.0 - 2026-12-01 =
+* **New:** IndexNow pings search engines when a page is published or changed.
+* **New:** Broken addresses (404s) are logged and MonoRanks suggests a redirect.
+* **New:** Old addresses redirect to the new one when a post's address changes.
+* **New:** llms.txt and llms-full.txt for AI assistants.
+* **New:** AI crawler log: which AI bots read which page.
+* **New:** AI assistants can read page issues and apply fixes through WordPress abilities.
+* **New:** Site tools switches in Settings.
 
 = 0.2.1 - 2026-11-03 =
 * **New:** A Video button in the top bar opens a short how-to video.
